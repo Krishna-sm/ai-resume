@@ -1,0 +1,20 @@
+{
+  "name": "careermatch-ai-monorepo",
+  "version": "1.0.0",
+  "description": "CareerMatch AI - Full Stack Explainable AI Resume Analyzer & Job Matching Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n \"backend,frontend\" -c \"cyan,magenta\" \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && (source venv/bin/activate || venv\\Scripts\\activate) && uvicorn app.main:app --reload --port 8000",
+    "dev:frontend": "cd frontend && npm run dev",
+    "seed": "cd backend && (source venv/bin/activate || venv\\Scripts\\activate) && python seed_data.py",
+    "test:backend": "cd backend && (source venv/bin/activate || venv\\Scripts\\activate) && pytest -v",
+    "build:frontend": "cd frontend && npm run build",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

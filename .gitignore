@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+backend/venv/
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pytest_cache/
+.coverage
+htmlcov/
+
+# Build & Bundles
+dist/
+build/
+*.local
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database & Uploads
+*.db
+*.sqlite3
+careermatch.db
+backend/careermatch.db
+uploads/resumes/*
+!uploads/resumes/.gitkeep
+backend/uploads/resumes/*
+!backend/uploads/resumes/.gitkeep
+
+# Logs & OS
+*.log
+.DS_Store
+.vscode/
+.idea/
