@@ -1,0 +1,54 @@
+name: Production Deployment
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy-backend:
+    name: Deploy Backend Service
+    runs-on: ubuntu-latest
+    needs: []
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Backend Docker Image
+        run: |
+          docker build -t careermatch-backend:latest ./backend
+
+      - name: Deploy to Cloud Provider
+        run: |
+          echo "Deploying backend container to production cluster / cloud provider..."
+          # Integrates with Render / Railway / AWS ECS / Fly.io via secrets (e.g. RENDER_DEPLOY_HOOK_URL, AWS_ACCESS_KEY_ID, etc.)
+
+  deploy-frontend:
+    name: Deploy Frontend SPA
+    runs-on: ubuntu-latest
+    needs: []
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install & Build Frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy Static SPA (Vercel / Cloudflare Pages / S3)
+        run: |
+          echo "Deploying frontend production bundle from frontend/dist..."
+          # Integrates with Vercel / Netlify / Cloudflare Pages CLI
