@@ -7,15 +7,7 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
-import {
-  Briefcase,
-  Users,
-  UserCheck,
-  TrendingUp,
-  Plus,
-  ArrowRight,
-  Sparkles,
-} from 'lucide-react';
+import { Briefcase, Users, UserCheck, TrendingUp, Plus, ArrowRight, Sparkles } from 'lucide-react';
 
 export const RecruiterDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -46,14 +38,19 @@ export const RecruiterDashboard: React.FC = () => {
       {/* Welcome Banner */}
       <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
-          <Badge variant="indigo" size="sm" className="bg-indigo-500/20 text-indigo-300 border-indigo-400/30">
+          <Badge
+            variant="indigo"
+            size="sm"
+            className="bg-indigo-500/20 text-indigo-300 border-indigo-400/30"
+          >
             Recruiter Command Center
           </Badge>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
             Welcome, {user?.full_name}
           </h1>
           <p className="text-xs md:text-sm text-slate-300 leading-relaxed">
-            Monitor applicant pipelines, evaluate ranked talent with explainable AI scores, and post new openings.
+            Monitor applicant pipelines, evaluate ranked talent with explainable AI scores, and post
+            new openings.
           </p>
         </div>
 
@@ -91,7 +88,9 @@ export const RecruiterDashboard: React.FC = () => {
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Total Applicants
               </span>
-              <div className="text-2xl font-bold text-indigo-600">{analytics.total_applications}</div>
+              <div className="text-2xl font-bold text-indigo-600">
+                {analytics.total_applications}
+              </div>
               <p className="text-[11px] text-slate-500">Submitted resumes</p>
             </Card>
 
@@ -99,7 +98,9 @@ export const RecruiterDashboard: React.FC = () => {
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Shortlisted Candidates
               </span>
-              <div className="text-2xl font-bold text-emerald-600">{analytics.shortlisted_count}</div>
+              <div className="text-2xl font-bold text-emerald-600">
+                {analytics.shortlisted_count}
+              </div>
               <p className="text-[11px] text-slate-500">{analytics.hired_count} hired so far</p>
             </Card>
 
@@ -128,7 +129,10 @@ export const RecruiterDashboard: React.FC = () => {
             {analytics.applications_by_status.length > 0 ? (
               <div className="space-y-3">
                 {analytics.applications_by_status.map((item, i) => (
-                  <div key={i} className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-slate-50 border border-slate-100">
+                  <div
+                    key={i}
+                    className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-slate-50 border border-slate-100"
+                  >
                     <span className="font-semibold text-slate-700 capitalize">
                       {item.status.replace('_', ' ')}
                     </span>
@@ -152,7 +156,10 @@ export const RecruiterDashboard: React.FC = () => {
             {analytics.top_demanded_skills.length > 0 ? (
               <div className="flex flex-wrap gap-2">
                 {analytics.top_demanded_skills.map((item, i) => (
-                  <div key={i} className="flex items-center gap-1.5 p-2 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+                  <div
+                    key={i}
+                    className="flex items-center gap-1.5 p-2 rounded-lg bg-slate-50 border border-slate-200 text-xs"
+                  >
                     <span className="font-semibold text-slate-800">{item.skill}</span>
                     <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">
                       {item.count} jobs
@@ -161,7 +168,9 @@ export const RecruiterDashboard: React.FC = () => {
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-500">Post jobs with required skills to view competency insights.</p>
+              <p className="text-xs text-slate-500">
+                Post jobs with required skills to view competency insights.
+              </p>
             )}
           </Card>
         </div>

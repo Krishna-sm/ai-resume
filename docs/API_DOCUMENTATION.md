@@ -17,6 +17,7 @@ Authorization: Bearer <access_token>
 ```
 
 ### Roles:
+
 - `candidate`: Standard job seeker permissions (upload resume, view/apply for jobs, track applications).
 - `recruiter`: Employer permissions (create/edit jobs, view ranked applicants, change application status).
 - `admin`: Full administrative access.
@@ -26,6 +27,7 @@ Authorization: Bearer <access_token>
 ## 2. Standard Response Format
 
 ### Success Response:
+
 ```json
 {
   "success": true,
@@ -35,6 +37,7 @@ Authorization: Bearer <access_token>
 ```
 
 ### Error Response:
+
 ```json
 {
   "success": false,
@@ -51,9 +54,11 @@ Authorization: Bearer <access_token>
 ### 3.1 Authentication (`/auth`)
 
 #### `POST /auth/register`
+
 Create a new user account.
 
 **Request Body**:
+
 ```json
 {
   "email": "alex.dev@example.com",
@@ -64,6 +69,7 @@ Create a new user account.
 ```
 
 **Response (201 Created)**:
+
 ```json
 {
   "success": true,
@@ -85,9 +91,11 @@ Create a new user account.
 ---
 
 #### `POST /auth/login`
+
 Authenticate user and obtain JWT access token.
 
 **Request Body**:
+
 ```json
 {
   "email": "alex.dev@example.com",
@@ -96,6 +104,7 @@ Authenticate user and obtain JWT access token.
 ```
 
 **Response (200 OK)**:
+
 ```json
 {
   "success": true,
@@ -116,10 +125,12 @@ Authenticate user and obtain JWT access token.
 ---
 
 #### `GET /auth/me`
+
 Retrieve current authenticated user details.  
-*Headers*: `Authorization: Bearer <token>`
+_Headers_: `Authorization: Bearer <token>`
 
 **Response (200 OK)**:
+
 ```json
 {
   "success": true,
@@ -143,14 +154,17 @@ Retrieve current authenticated user details.
 ### 3.2 Candidate Profile & Resume Management (`/resumes`, `/users`)
 
 #### `POST /resumes`
+
 Upload a resume PDF for NLP processing and skill extraction.  
-*Headers*: `Authorization: Bearer <token>` (Candidate only)  
-*Content-Type*: `multipart/form-data`
+_Headers_: `Authorization: Bearer <token>` (Candidate only)  
+_Content-Type_: `multipart/form-data`
 
 **Form Data**:
+
 - `file`: `resume.pdf` (PDF file, max 5MB)
 
 **Response (201 Created)**:
+
 ```json
 {
   "success": true,
@@ -201,16 +215,19 @@ Upload a resume PDF for NLP processing and skill extraction.
 ---
 
 #### `GET /resumes/me`
+
 Fetch candidate's active resumes and parsed extractions.  
-*Headers*: `Authorization: Bearer <token>`
+_Headers_: `Authorization: Bearer <token>`
 
 ---
 
 ### 3.3 Job Management (`/jobs`)
 
 #### `GET /jobs`
+
 Search and filter published jobs.  
-*Query Parameters*:
+_Query Parameters_:
+
 - `search` (string, optional): Keyword query for title/company/description.
 - `location` (string, optional): e.g. "Remote", "San Francisco"
 - `employment_type` (string, optional): e.g. "Full-time", "Internship"
@@ -219,6 +236,7 @@ Search and filter published jobs.
 - `page` (int, default 1), `limit` (int, default 10)
 
 **Response (200 OK)**:
+
 ```json
 {
   "success": true,
@@ -248,10 +266,12 @@ Search and filter published jobs.
 ---
 
 #### `POST /jobs`
+
 Create a new job posting.  
-*Headers*: `Authorization: Bearer <token>` (Recruiter only)
+_Headers_: `Authorization: Bearer <token>` (Recruiter only)
 
 **Request Body**:
+
 ```json
 {
   "title": "Full Stack Python/React Developer",
@@ -273,10 +293,12 @@ Create a new job posting.
 ### 3.4 Explainable AI Matching (`/jobs/:id/match`)
 
 #### `GET /jobs/:id/match`
+
 Calculate transparent, explainable match breakdown between candidate's resume and job requirements.  
-*Headers*: `Authorization: Bearer <token>` (Candidate only)
+_Headers_: `Authorization: Bearer <token>` (Candidate only)
 
 **Response (200 OK)**:
+
 ```json
 {
   "success": true,
@@ -315,10 +337,12 @@ Calculate transparent, explainable match breakdown between candidate's resume an
 ### 3.5 Applications (`/applications`, `/jobs/:id/apply`)
 
 #### `POST /jobs/:id/apply`
+
 Submit job application.  
-*Headers*: `Authorization: Bearer <token>` (Candidate only)
+_Headers_: `Authorization: Bearer <token>` (Candidate only)
 
 **Request Body**:
+
 ```json
 {
   "resume_id": 101,
@@ -327,6 +351,7 @@ Submit job application.
 ```
 
 **Response (201 Created)**:
+
 ```json
 {
   "success": true,
@@ -344,10 +369,12 @@ Submit job application.
 ---
 
 #### `PATCH /applications/:id/status`
+
 Update candidate application status.  
-*Headers*: `Authorization: Bearer <token>` (Recruiter only)
+_Headers_: `Authorization: Bearer <token>` (Recruiter only)
 
 **Request Body**:
+
 ```json
 {
   "status": "shortlisted", // "applied" | "under_review" | "shortlisted" | "rejected" | "hired"
@@ -360,10 +387,13 @@ Update candidate application status.
 ### 3.6 Recommendations & Analytics
 
 #### `GET /recommendations/jobs`
+
 Get personalized job recommendations ranked by AI match percentage for the logged-in candidate.
 
 #### `GET /analytics/recruiter`
+
 Fetch recruiter dashboard metrics (Active jobs count, Total applications, Average candidate match score, Status breakdown).
 
 #### `GET /analytics/candidate`
+
 Fetch candidate dashboard statistics (Profile completeness %, Total applications submitted, Shortlisted count, Top skill strengths).

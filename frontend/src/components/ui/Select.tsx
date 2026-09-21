@@ -137,7 +137,9 @@ export const Select: React.FC<SelectProps> = ({
         {isOpen && (
           <div className="absolute z-50 mt-1.5 w-full bg-white rounded-xl shadow-lg border border-slate-200/90 py-1.5 max-h-60 overflow-auto animate-in fade-in zoom-in-95 duration-100">
             {options.length === 0 ? (
-              <div className="px-3.5 py-2.5 text-xs text-slate-400 text-center">No options available</div>
+              <div className="px-3.5 py-2.5 text-xs text-slate-400 text-center">
+                No options available
+              </div>
             ) : (
               options.map((option) => {
                 const isSelected = option.value === value;
@@ -163,7 +165,9 @@ export const Select: React.FC<SelectProps> = ({
                       <div>
                         <div className="truncate">{option.label}</div>
                         {option.description && (
-                          <div className="text-xs text-slate-400 font-normal">{option.description}</div>
+                          <div className="text-xs text-slate-400 font-normal">
+                            {option.description}
+                          </div>
                         )}
                       </div>
                     </div>

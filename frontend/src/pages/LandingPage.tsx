@@ -45,7 +45,8 @@ export const LandingPage: React.FC = () => {
       cosineScore: 81,
       matched: ['React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'Docker'],
       missing: [],
-      explanation: 'Optimal fit: Matches 4/4 required skills and 2/2 preferred bonus skills. Experience threshold (3.5 yrs vs 2.5 yrs) satisfied.',
+      explanation:
+        'Optimal fit: Matches 4/4 required skills and 2/2 preferred bonus skills. Experience threshold (3.5 yrs vs 2.5 yrs) satisfied.',
     },
     {
       name: 'Frontend Junior Developer',
@@ -61,12 +62,20 @@ export const LandingPage: React.FC = () => {
       cosineScore: 62.0,
       matched: ['React', 'Tailwind CSS'],
       missing: ['TypeScript (Req)', 'Next.js (Pref)', 'Redux (Pref)'],
-      explanation: 'Partial fit: Matches React & Tailwind. Missing TypeScript and experience is below the 3.0-year threshold.',
+      explanation:
+        'Partial fit: Matches React & Tailwind. Missing TypeScript and experience is below the 3.0-year threshold.',
     },
     {
       name: 'AI/ML & NLP Specialist',
       years: '4.0 yrs exp',
-      skills: ['Python', 'Machine Learning', 'Natural Language Processing', 'Scikit-Learn', 'PyTorch', 'FastAPI'],
+      skills: [
+        'Python',
+        'Machine Learning',
+        'Natural Language Processing',
+        'Scikit-Learn',
+        'PyTorch',
+        'FastAPI',
+      ],
       targetJob: 'Machine Learning & NLP Engineer (Acuity Intelligence)',
       requiredSkills: ['Python', 'Machine Learning', 'Natural Language Processing'],
       preferredSkills: ['Scikit-Learn', 'PyTorch'],
@@ -77,7 +86,8 @@ export const LandingPage: React.FC = () => {
       cosineScore: 88,
       matched: ['Python', 'Machine Learning', 'NLP', 'Scikit-Learn', 'PyTorch'],
       missing: [],
-      explanation: 'Exceptional fit: Comprehensive overlap in core NLP competencies and ML frameworks with verified experience.',
+      explanation:
+        'Exceptional fit: Comprehensive overlap in core NLP competencies and ML frameworks with verified experience.',
     },
   ];
 
@@ -101,14 +111,23 @@ export const LandingPage: React.FC = () => {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Eliminate traditional black-box ATS rejection. Parse multi-page PDF resumes, normalize competencies against a canonical taxonomy, and receive mathematical, auditable match scores with explicit skill gap diagnostics.
+            Eliminate traditional black-box ATS rejection. Parse multi-page PDF resumes, normalize
+            competencies against a canonical taxonomy, and receive mathematical, auditable match
+            scores with explicit skill gap diagnostics.
           </p>
         </div>
 
         {/* Action CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <Link to={user ? (user.role === 'recruiter' ? '/recruiter/dashboard' : '/jobs') : '/register'}>
-            <Button variant="primary" size="lg" className="w-full sm:w-auto shadow-lg shadow-indigo-600/25 px-8 font-bold" rightIcon={<ArrowRight className="w-4 h-4" />}>
+          <Link
+            to={user ? (user.role === 'recruiter' ? '/recruiter/dashboard' : '/jobs') : '/register'}
+          >
+            <Button
+              variant="primary"
+              size="lg"
+              className="w-full sm:w-auto shadow-lg shadow-indigo-600/25 px-8 font-bold"
+              rightIcon={<ArrowRight className="w-4 h-4" />}
+            >
               {user ? 'Open Dashboard' : 'Get Started for Free'}
             </Button>
           </Link>
@@ -145,7 +164,8 @@ export const LandingPage: React.FC = () => {
                 Live Multi-Factor Match Simulator
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
-                Select a sample candidate profile to see the transparent 3-part matching formula execute in real-time.
+                Select a sample candidate profile to see the transparent 3-part matching formula
+                execute in real-time.
               </p>
             </div>
 
@@ -181,7 +201,10 @@ export const LandingPage: React.FC = () => {
                 </div>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {currentSim.skills.map((s, i) => (
-                    <span key={i} className="px-2 py-0.5 rounded-md bg-slate-900 text-slate-300 text-[11px] border border-slate-700">
+                    <span
+                      key={i}
+                      className="px-2 py-0.5 rounded-md bg-slate-900 text-slate-300 text-[11px] border border-slate-700"
+                    >
                       {s}
                     </span>
                   ))}
@@ -194,12 +217,15 @@ export const LandingPage: React.FC = () => {
                 </span>
                 <div className="text-sm font-bold text-white">{currentSim.targetJob}</div>
                 <div className="text-[11px] text-slate-400">
-                  Required: {currentSim.requiredSkills.join(', ')} • Min: {currentSim.minYears} Yrs Exp
+                  Required: {currentSim.requiredSkills.join(', ')} • Min: {currentSim.minYears} Yrs
+                  Exp
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-indigo-950/70 border border-indigo-800/60 text-indigo-200">
-                <span className="font-bold text-white block mb-0.5">Algorithm Output Rationale:</span>
+                <span className="font-bold text-white block mb-0.5">
+                  Algorithm Output Rationale:
+                </span>
                 <p className="text-xs leading-relaxed">{currentSim.explanation}</p>
               </div>
             </div>
@@ -245,10 +271,15 @@ export const LandingPage: React.FC = () => {
               {/* Matched & Missing Chips */}
               <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
                 <div className="p-3 rounded-xl bg-emerald-950/40 border border-emerald-800/60">
-                  <span className="font-bold text-emerald-400 block mb-1 text-[11px]">Matched Skills</span>
+                  <span className="font-bold text-emerald-400 block mb-1 text-[11px]">
+                    Matched Skills
+                  </span>
                   <div className="flex flex-wrap gap-1">
                     {currentSim.matched.map((s, i) => (
-                      <span key={i} className="px-1.5 py-0.5 rounded bg-emerald-900/60 text-emerald-300 text-[10px]">
+                      <span
+                        key={i}
+                        className="px-1.5 py-0.5 rounded bg-emerald-900/60 text-emerald-300 text-[10px]"
+                      >
                         {s}
                       </span>
                     ))}
@@ -256,11 +287,16 @@ export const LandingPage: React.FC = () => {
                 </div>
 
                 <div className="p-3 rounded-xl bg-rose-950/40 border border-rose-800/60">
-                  <span className="font-bold text-rose-400 block mb-1 text-[11px]">Identified Gaps</span>
+                  <span className="font-bold text-rose-400 block mb-1 text-[11px]">
+                    Identified Gaps
+                  </span>
                   <div className="flex flex-wrap gap-1">
                     {currentSim.missing.length > 0 ? (
                       currentSim.missing.map((s, i) => (
-                        <span key={i} className="px-1.5 py-0.5 rounded bg-rose-900/60 text-rose-300 text-[10px]">
+                        <span
+                          key={i}
+                          className="px-1.5 py-0.5 rounded bg-rose-900/60 text-rose-300 text-[10px]"
+                        >
                           {s}
                         </span>
                       ))
@@ -295,15 +331,24 @@ export const LandingPage: React.FC = () => {
             <ul className="space-y-3 text-xs text-slate-600">
               <li className="flex items-start gap-2">
                 <span className="text-rose-500 font-bold">•</span>
-                <span><strong>Brittle exact keyword filter</strong>: Misses candidates using synonyms (e.g. `Postgres` vs `PostgreSQL`).</span>
+                <span>
+                  <strong>Brittle exact keyword filter</strong>: Misses candidates using synonyms
+                  (e.g. `Postgres` vs `PostgreSQL`).
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-rose-500 font-bold">•</span>
-                <span><strong>Zero candidate feedback</strong>: Rejects qualified talent without explaining missing criteria.</span>
+                <span>
+                  <strong>Zero candidate feedback</strong>: Rejects qualified talent without
+                  explaining missing criteria.
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-rose-500 font-bold">•</span>
-                <span><strong>Opaque ranking</strong>: Single arbitrary numbers without explainable weights.</span>
+                <span>
+                  <strong>Opaque ranking</strong>: Single arbitrary numbers without explainable
+                  weights.
+                </span>
               </li>
             </ul>
           </div>
@@ -316,15 +361,24 @@ export const LandingPage: React.FC = () => {
             <ul className="space-y-3 text-xs text-slate-600">
               <li className="flex items-start gap-2">
                 <span className="text-emerald-500 font-bold">•</span>
-                <span><strong>Canonical Taxonomy Normalization</strong>: Recognizes aliases across 40+ technologies instantly.</span>
+                <span>
+                  <strong>Canonical Taxonomy Normalization</strong>: Recognizes aliases across 40+
+                  technologies instantly.
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-emerald-500 font-bold">•</span>
-                <span><strong>Explicit Skill Gap Diagnostics</strong>: Visualizes exact matched skills vs missing prerequisites.</span>
+                <span>
+                  <strong>Explicit Skill Gap Diagnostics</strong>: Visualizes exact matched skills
+                  vs missing prerequisites.
+                </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-emerald-500 font-bold">•</span>
-                <span><strong>Multi-Factor Auditable Math</strong>: 60% Skill + 25% Experience + 15% Semantic Cosine.</span>
+                <span>
+                  <strong>Multi-Factor Auditable Math</strong>: 60% Skill + 25% Experience + 15%
+                  Semantic Cosine.
+                </span>
               </li>
             </ul>
           </div>
@@ -337,19 +391,29 @@ export const LandingPage: React.FC = () => {
           {/* Candidate Workflow */}
           <div className="p-8 rounded-3xl bg-slate-900 text-white shadow-xl flex flex-col justify-between space-y-6">
             <div className="space-y-3">
-              <Badge variant="indigo" size="sm" className="bg-indigo-500/20 text-indigo-300 border-indigo-400/30">
+              <Badge
+                variant="indigo"
+                size="sm"
+                className="bg-indigo-500/20 text-indigo-300 border-indigo-400/30"
+              >
                 For Job Candidates
               </Badge>
               <h3 className="text-2xl font-bold text-white">
                 Discover Fit & Understand Skill Deficits
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Upload your resume PDF to extract structured skills, explore ranked positions, and view transparent match percentages before you submit.
+                Upload your resume PDF to extract structured skills, explore ranked positions, and
+                view transparent match percentages before you submit.
               </p>
             </div>
 
             <Link to="/register">
-              <Button variant="primary" size="md" className="w-full font-bold" rightIcon={<ArrowRight className="w-4 h-4" />}>
+              <Button
+                variant="primary"
+                size="md"
+                className="w-full font-bold"
+                rightIcon={<ArrowRight className="w-4 h-4" />}
+              >
                 Create Candidate Profile
               </Button>
             </Link>
@@ -365,12 +429,18 @@ export const LandingPage: React.FC = () => {
                 Automate Screening & Rank Qualified Talent
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Post job requirements with required and preferred skill weights, and let the deterministic matching engine rank incoming applicants with transparent rationales.
+                Post job requirements with required and preferred skill weights, and let the
+                deterministic matching engine rank incoming applicants with transparent rationales.
               </p>
             </div>
 
             <Link to="/login">
-              <Button variant="secondary" size="md" className="w-full font-bold" rightIcon={<Briefcase className="w-4 h-4" />}>
+              <Button
+                variant="secondary"
+                size="md"
+                className="w-full font-bold"
+                rightIcon={<Briefcase className="w-4 h-4" />}
+              >
                 Recruiter Portal Access
               </Button>
             </Link>

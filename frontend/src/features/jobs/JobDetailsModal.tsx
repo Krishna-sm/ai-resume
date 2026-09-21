@@ -96,9 +96,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
           <div>
             <span className="text-slate-400 block font-medium">Experience</span>
-            <span className="font-semibold text-slate-800">
-              {job.min_experience_years}+ Years
-            </span>
+            <span className="font-semibold text-slate-800">{job.min_experience_years}+ Years</span>
           </div>
           <div>
             <span className="text-slate-400 block font-medium">Education</span>

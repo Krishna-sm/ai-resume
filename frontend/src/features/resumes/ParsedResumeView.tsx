@@ -96,7 +96,9 @@ export const ParsedResumeView: React.FC<ParsedResumeViewProps> = ({
               </div>
               <div className="flex items-center gap-2 text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                 <Globe className="w-4 h-4 text-indigo-600 shrink-0" />
-                <span className="truncate">{parsed.contact_info.linkedin || 'LinkedIn not found'}</span>
+                <span className="truncate">
+                  {parsed.contact_info.linkedin || 'LinkedIn not found'}
+                </span>
               </div>
               <div className="flex items-center gap-2 text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                 <Link2 className="w-4 h-4 text-indigo-600 shrink-0" />
@@ -129,7 +131,9 @@ export const ParsedResumeView: React.FC<ParsedResumeViewProps> = ({
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-500">No canonical technical skills identified in document text.</p>
+              <p className="text-xs text-slate-500">
+                No canonical technical skills identified in document text.
+              </p>
             )}
           </Card>
 
@@ -144,7 +148,10 @@ export const ParsedResumeView: React.FC<ParsedResumeViewProps> = ({
               {parsed.extracted_education && parsed.extracted_education.length > 0 ? (
                 <div className="space-y-3">
                   {parsed.extracted_education.map((edu, i) => (
-                    <div key={i} className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                    <div
+                      key={i}
+                      className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs"
+                    >
                       <div className="font-semibold text-slate-800">{edu.degree}</div>
                       <div className="text-slate-500 mt-0.5">
                         {edu.institution} {edu.year && `• ${edu.year}`}
@@ -168,9 +175,14 @@ export const ParsedResumeView: React.FC<ParsedResumeViewProps> = ({
               {parsed.extracted_experience && parsed.extracted_experience.length > 0 ? (
                 <div className="space-y-3">
                   {parsed.extracted_experience.map((exp, i) => (
-                    <div key={i} className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                    <div
+                      key={i}
+                      className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs"
+                    >
                       <div className="font-semibold text-slate-800">{exp.role}</div>
-                      <div className="text-slate-500 mt-0.5">{exp.company} • {exp.duration}</div>
+                      <div className="text-slate-500 mt-0.5">
+                        {exp.company} • {exp.duration}
+                      </div>
                     </div>
                   ))}
                 </div>

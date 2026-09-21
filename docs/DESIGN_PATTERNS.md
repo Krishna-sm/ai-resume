@@ -31,6 +31,7 @@ Feature-Driven Development (FDD) is a client-centric, iterative software enginee
 ```
 
 ### Core Business Features List in CareerMatch AI:
+
 1. **`auth`**: User registration, role-based login (Candidate / Recruiter / Admin), token validation, password encryption.
 2. **`profile`**: Candidate profile management, career history, headline, contact coordinates.
 3. **`resumes`**: PDF ingestion, text extraction, structural section segmentation, skill extraction.
@@ -111,6 +112,7 @@ frontend/src/
 ```
 
 ### 2.2 Feature Encapsulation Rule
+
 Each feature directory exposes a public entry point (`index.ts`). External modules may only import exported symbols from the feature's `index.ts` rather than deeply reaching into its internal component hierarchy:
 
 ```typescript
@@ -126,11 +128,14 @@ import { MatchBreakdownCard } from '@/features/matching/components/MatchBreakdow
 ## 3. Frontend Design Patterns
 
 ### 3.1 Container / Presentational Pattern
+
 - **Presentational Components**: Pure, stateless UI elements focused strictly on styling and rendering props (e.g. `MatchScoreDial.tsx`, `JobBadge.tsx`).
 - **Container / Hook Components**: Manage asynchronous fetching, TanStack Query lifecycle, and event dispatching (e.g. `JobDetailsContainer.tsx`, `ResumeUploader.tsx`).
 
 ### 3.2 Custom Hook Pattern (Separation of Concerns)
+
 Encapsulates stateful logic and HTTP communications into domain-specific reusable hooks:
+
 ```typescript
 // features/matching/hooks/useJobMatch.ts
 export function useJobMatch(jobId: number) {
@@ -143,7 +148,9 @@ export function useJobMatch(jobId: number) {
 ```
 
 ### 3.3 Compound Component Pattern
+
 Used in complex interactive widgets such as `Modal`, `Tabs`, and `Accordion` allowing flexible, declarative JSX composition:
+
 ```tsx
 <Modal open={isOpen} onClose={handleClose}>
   <Modal.Header title="AI Match Breakdown" />
@@ -151,13 +158,18 @@ Used in complex interactive widgets such as `Modal`, `Tabs`, and `Accordion` all
     <MatchBreakdownCard breakdown={data} />
   </Modal.Body>
   <Modal.Footer>
-    <Button variant="outline" onClick={handleClose}>Close</Button>
-    <Button variant="primary" onClick={handleApply}>Apply Now</Button>
+    <Button variant="outline" onClick={handleClose}>
+      Close
+    </Button>
+    <Button variant="primary" onClick={handleApply}>
+      Apply Now
+    </Button>
   </Modal.Footer>
 </Modal>
 ```
 
 ### 3.4 Adapter / Data Transfer Object (DTO) Mapper Pattern
+
 Converts snake_case backend JSON payloads into camelCase strictly typed frontend models before reaching UI views.
 
 ---
@@ -228,6 +240,7 @@ backend/app/
 ## 5. Backend Software Design Patterns
 
 ### 5.1 Repository Pattern (Data Access Abstraction)
+
 Decouples domain services from raw SQLAlchemy SQL queries. Enables seamless testing with mock databases and protects against query duplication:
 
 ```python
@@ -245,6 +258,7 @@ class JobRepository(BaseRepository[Job]):
 ```
 
 ### 5.2 Service Layer Pattern (Business Logic Decoupling)
+
 HTTP route handlers are thin orchestrators. All domain decisions (e.g. calculating similarity, verifying candidate eligibility) reside strictly inside the `Service` layer:
 
 ```python
@@ -261,6 +275,7 @@ def get_job_match(
 ```
 
 ### 5.3 Dependency Injection (DI) Pattern
+
 FastAPI's `Depends` framework injects database sessions, authentication contexts, and service instances, promoting testability and inversion of control:
 
 ```python
@@ -272,22 +287,24 @@ def get_matching_service(
 ```
 
 ### 5.4 Strategy & Pipeline Pattern (Resume Parsing & NLP)
+
 Resume parsing is composed as an extensible sequential pipeline of transformation strategies:
 
 ```
-[Raw PDF Bytes] 
-      │ 
+[Raw PDF Bytes]
+      │
       ▼ (Strategy 1: PDF Text Extraction)
-[Clean String Buffer] 
-      │ 
+[Clean String Buffer]
+      │
       ▼ (Strategy 2: Structural Section Partitioning)
-[Section Dictionaries: Edu, Exp, Skills] 
-      │ 
+[Section Dictionaries: Edu, Exp, Skills]
+      │
       ▼ (Strategy 3: Taxonomy Matching & Entity Normalization)
 [Structured ParsedResume DTO]
 ```
 
 ### 5.5 State Pattern / Finite State Machine (Application Lifecycle)
+
 Job applications follow deterministic stage transitions:
 
 ```mermaid
@@ -302,19 +319,21 @@ stateDiagram-v2
 ```
 
 ### 5.6 Data Transfer Object (DTO) Pattern
+
 Pydantic v2 schemas act as strict DTO boundaries. Internal database columns (e.g., `hashed_password`) are never leaked to external clients.
 
 ### 5.7 Singleton Pattern
+
 Configuration objects (`Settings` via `pydantic_settings`) and database engine connection pools are initialized once and shared across worker threads.
 
 ---
 
 ## 6. Benefits of FDD in CareerMatch AI
 
-| Criteria | Traditional Layered Architecture | Feature-Driven Development (FDD) |
-| :--- | :--- | :--- |
-| **Code Navigation** | Dispersed across folders (jumping between 5 distant directories) | **Localized in feature slice (components, api, types together)** |
-| **Team Scaling** | Merge conflicts in shared giant controllers/components | **Independent feature development with zero cross-talk** |
-| **Feature Deletion** | Risky; hard to know which hooks/types belong to a feature | **Delete the feature folder cleanly without regressions** |
-| **Testability** | Hard to isolate UI from network layer | **Independent unit testing of feature reducers, services & hooks** |
-| **Academic Defense** | Often criticized as chaotic "starter templates" | **Showcases disciplined enterprise software architecture** |
+| Criteria             | Traditional Layered Architecture                                 | Feature-Driven Development (FDD)                                   |
+| :------------------- | :--------------------------------------------------------------- | :----------------------------------------------------------------- |
+| **Code Navigation**  | Dispersed across folders (jumping between 5 distant directories) | **Localized in feature slice (components, api, types together)**   |
+| **Team Scaling**     | Merge conflicts in shared giant controllers/components           | **Independent feature development with zero cross-talk**           |
+| **Feature Deletion** | Risky; hard to know which hooks/types belong to a feature        | **Delete the feature folder cleanly without regressions**          |
+| **Testability**      | Hard to isolate UI from network layer                            | **Independent unit testing of feature reducers, services & hooks** |
+| **Academic Defense** | Often criticized as chaotic "starter templates"                  | **Showcases disciplined enterprise software architecture**         |

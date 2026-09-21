@@ -1,4 +1,5 @@
 # CareerMatch AI 🚀
+
 ### AI-Assisted Resume Analyzer & Intelligent Job Matching Platform
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
@@ -13,28 +14,30 @@
 
 ## 📑 Documentation Index
 
-| Document | Description |
-| :--- | :--- |
-| 📖 [**Project Report (21 Sections)**](docs/PROJECT_REPORT.md) | Complete MCA-level academic project report and technical dissertation. |
-| 📐 [**System Diagrams (Mermaid)**](docs/DIAGRAMS.md) | Architecture, ERD, DFD (Level 0 & 1), Use Case, Sequence, and Deployment diagrams. |
-| 🏗️ [**Feature-Driven Architecture & Design Patterns**](docs/DESIGN_PATTERNS.md) | FDD pattern, directory structure, GoF & architectural design patterns for frontend & backend. |
-| 🧪 [**Backend Testing Strategy & Test Patterns**](docs/BACKEND_TEST_PATTERNS.md) | Pytest test suite architecture, AAA pattern, test case matrix & unit/integration code. |
-| 💸 [**100% Free Outsource Resources Guide**](docs/OUTSOURCE_RESOURCES.md) | Zero-cost stack guide (Neon, Vercel, Render, Supabase, Scikit-Learn local AI). |
-| 📖 [**Domain Glossary & Vocabulary Guide**](docs/VOCABULARY.md) | Authoritative reference for exact terms (ATS, NLP, FDD, XAI, Cosine Similarity, RBAC). |
-| 🔌 [**REST API Documentation**](docs/API_DOCUMENTATION.md) | Comprehensive API endpoint reference, request/response models, and auth specs. |
-| 🎓 [**Viva Preparation Guide**](docs/VIVA_PREPARATION.md) | Top 25 viva questions and answers on NLP, architecture, and matching algorithms. |
+| Document                                                                         | Description                                                                                   |
+| :------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| 📖 [**Project Report (21 Sections)**](docs/PROJECT_REPORT.md)                    | Complete MCA-level academic project report and technical dissertation.                        |
+| 📐 [**System Diagrams (Mermaid)**](docs/DIAGRAMS.md)                             | Architecture, ERD, DFD (Level 0 & 1), Use Case, Sequence, and Deployment diagrams.            |
+| 🏗️ [**Feature-Driven Architecture & Design Patterns**](docs/DESIGN_PATTERNS.md)  | FDD pattern, directory structure, GoF & architectural design patterns for frontend & backend. |
+| 🧪 [**Backend Testing Strategy & Test Patterns**](docs/BACKEND_TEST_PATTERNS.md) | Pytest test suite architecture, AAA pattern, test case matrix & unit/integration code.        |
+| 💸 [**100% Free Outsource Resources Guide**](docs/OUTSOURCE_RESOURCES.md)        | Zero-cost stack guide (Neon, Vercel, Render, Supabase, Scikit-Learn local AI).                |
+| 📖 [**Domain Glossary & Vocabulary Guide**](docs/VOCABULARY.md)                  | Authoritative reference for exact terms (ATS, NLP, FDD, XAI, Cosine Similarity, RBAC).        |
+| 🔌 [**REST API Documentation**](docs/API_DOCUMENTATION.md)                       | Comprehensive API endpoint reference, request/response models, and auth specs.                |
+| 🎓 [**Viva Preparation Guide**](docs/VIVA_PREPARATION.md)                        | Top 25 viva questions and answers on NLP, architecture, and matching algorithms.              |
 
 ---
 
 ## ✨ Key Features
 
 ### 👤 For Candidates
+
 - 📄 **Smart PDF Resume Parsing**: Ingests multi-page PDF resumes and automatically extracts contact details, skills, education, and work history.
 - 🎯 **Explainable Match Scores**: View transparent match percentages for job openings with clear breakdowns of **Matched Skills**, **Missing Skills**, and **Experience Compatibility**.
 - 💡 **Personalized Recommendations**: Deterministic recommendation engine suggesting high-affinity positions.
 - 📊 **Application Lifecycle Tracker**: Real-time status pipeline tracking applications from `Applied` $\to$ `Under Review` $\to$ `Shortlisted` $\to$ `Hired`.
 
 ### 🏢 For Recruiters & Admins
+
 - 📝 **Job Posting Management**: Create, edit, and manage job listings with fine-grained required and preferred skill sets.
 - 🏆 **Ranked Applicant Evaluation**: View candidate pools sorted by explainable AI match scores.
 - 🔍 **Candidate Profile & Resume Viewer**: Inspect parsed profiles, extracted skills, and original PDF files.
@@ -85,6 +88,7 @@ Backend:
 ## 🚀 Quick Start Guide (Single-Command Run)
 
 ### Prerequisites
+
 - **Node.js**: v18+ and `npm`
 - **Python**: 3.9+ and `pip`
 
@@ -128,25 +132,25 @@ npm run db:down
 
 ### 🛠️ Individual Commands Reference
 
-| Command | Action |
-| :--- | :--- |
-| `npm run dev` | **Runs both FastAPI and Vite concurrently in parallel** |
-| `npm run dev:backend` | Runs only the FastAPI backend server on `:8000` |
-| `npm run dev:frontend` | Runs only the Vite React frontend server on `:5173` |
-| `npm run seed` | Seeds database with demo candidate profiles, parsed resumes & jobs |
-| `npm run test:backend` | Executes Pytest backend automated test suite |
-| `npm run build:frontend` | Builds production bundle for frontend |
-| `npm run db:up` | Starts local Docker Compose PostgreSQL & Adminer |
+| Command                  | Action                                                             |
+| :----------------------- | :----------------------------------------------------------------- |
+| `npm run dev`            | **Runs both FastAPI and Vite concurrently in parallel**            |
+| `npm run dev:backend`    | Runs only the FastAPI backend server on `:8000`                    |
+| `npm run dev:frontend`   | Runs only the Vite React frontend server on `:5173`                |
+| `npm run seed`           | Seeds database with demo candidate profiles, parsed resumes & jobs |
+| `npm run test:backend`   | Executes Pytest backend automated test suite                       |
+| `npm run build:frontend` | Builds production bundle for frontend                              |
+| `npm run db:up`          | Starts local Docker Compose PostgreSQL & Adminer                   |
 
 ---
 
 ## 🔑 Demo Credentials
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Candidate** (Full Stack Dev) | `candidate@careermatch.ai` | `Candidate123!` |
+| Role                           | Email                         | Password        |
+| :----------------------------- | :---------------------------- | :-------------- |
+| **Candidate** (Full Stack Dev) | `candidate@careermatch.ai`    | `Candidate123!` |
 | **Candidate** (Data Scientist) | `data.science@careermatch.ai` | `Candidate123!` |
-| **Recruiter** (Tech Talent) | `recruiter@careermatch.ai` | `Recruiter123!` |
+| **Recruiter** (Tech Talent)    | `recruiter@careermatch.ai`    | `Recruiter123!` |
 
 ---
 
@@ -163,7 +167,9 @@ $$S_{\text{total}} = 0.60 \cdot S_{\text{skill}} + 0.25 \cdot S_{\text{exp}} + 0
 ---
 
 ## 📜 Academic Compliance
+
 This project satisfies all requirements for Master of Computer Applications (MCA) capstone submissions:
+
 - Modular Monolith Architecture
 - 100% Deterministic & Explainable AI (No black-box hallucination)
 - Relational 3NF Database Normalization
@@ -172,4 +178,5 @@ This project satisfies all requirements for Master of Computer Applications (MCA
 ---
 
 ## 📄 License
+
 This project is licensed under the MIT License.

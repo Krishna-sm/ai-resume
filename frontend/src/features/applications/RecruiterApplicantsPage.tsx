@@ -114,7 +114,10 @@ export const RecruiterApplicantsPage: React.FC = () => {
       ) : applications.length > 0 ? (
         <div className="space-y-4">
           {applications.map((app, index) => (
-            <Card key={app.id} className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <Card
+              key={app.id}
+              className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            >
               <div className="space-y-2">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center">
@@ -126,7 +129,16 @@ export const RecruiterApplicantsPage: React.FC = () => {
                     </h3>
                     <p className="text-xs text-slate-500">{app.candidate?.email}</p>
                   </div>
-                  <Badge variant={app.status === 'shortlisted' || app.status === 'hired' ? 'success' : app.status === 'rejected' ? 'danger' : 'neutral'} size="sm">
+                  <Badge
+                    variant={
+                      app.status === 'shortlisted' || app.status === 'hired'
+                        ? 'success'
+                        : app.status === 'rejected'
+                          ? 'danger'
+                          : 'neutral'
+                    }
+                    size="sm"
+                  >
                     {app.status.replace('_', ' ')}
                   </Badge>
                 </div>
@@ -136,7 +148,8 @@ export const RecruiterApplicantsPage: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-2 pt-1">
                     <MatchScoreBadge score={app.match_result.overall_match_score} size="md" />
                     <span className="text-xs text-slate-500">
-                      Skills: {Math.round(app.match_result.skill_score)}% • Exp: {Math.round(app.match_result.experience_score)}%
+                      Skills: {Math.round(app.match_result.skill_score)}% • Exp:{' '}
+                      {Math.round(app.match_result.experience_score)}%
                     </span>
                   </div>
                 )}
@@ -182,7 +195,8 @@ export const RecruiterApplicantsPage: React.FC = () => {
           </div>
           <h3 className="text-base font-semibold text-slate-800">No Applicants Yet</h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto">
-            Candidates who apply to this job will be ranked here automatically by the AI matching engine.
+            Candidates who apply to this job will be ranked here automatically by the AI matching
+            engine.
           </p>
         </Card>
       )}
@@ -198,11 +212,16 @@ export const RecruiterApplicantsPage: React.FC = () => {
           <div className="space-y-5">
             <div className="flex items-center justify-between p-4 rounded-xl bg-slate-900 text-white">
               <div>
-                <h4 className="text-base font-bold text-white">{viewingCandidateApp.candidate?.full_name}</h4>
+                <h4 className="text-base font-bold text-white">
+                  {viewingCandidateApp.candidate?.full_name}
+                </h4>
                 <p className="text-xs text-slate-300">{viewingCandidateApp.candidate?.email}</p>
               </div>
               {viewingCandidateApp.match_result && (
-                <MatchScoreBadge score={viewingCandidateApp.match_result.overall_match_score} size="lg" />
+                <MatchScoreBadge
+                  score={viewingCandidateApp.match_result.overall_match_score}
+                  size="lg"
+                />
               )}
             </div>
 
@@ -218,20 +237,34 @@ export const RecruiterApplicantsPage: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-                    <span className="text-xs font-bold text-emerald-800 block mb-1.5">Matched Skills</span>
+                    <span className="text-xs font-bold text-emerald-800 block mb-1.5">
+                      Matched Skills
+                    </span>
                     <div className="flex flex-wrap gap-1">
                       {viewingCandidateApp.match_result.matched_skills.map((s: any, i: number) => (
-                        <span key={i} className="text-xs px-2 py-0.5 rounded-md bg-emerald-100/70 text-emerald-800 font-medium">{s.name}</span>
+                        <span
+                          key={i}
+                          className="text-xs px-2 py-0.5 rounded-md bg-emerald-100/70 text-emerald-800 font-medium"
+                        >
+                          {s.name}
+                        </span>
                       ))}
                     </div>
                   </div>
 
                   <div className="p-3 rounded-xl bg-rose-50 border border-rose-200">
-                    <span className="text-xs font-bold text-rose-800 block mb-1.5">Missing Skills</span>
+                    <span className="text-xs font-bold text-rose-800 block mb-1.5">
+                      Missing Skills
+                    </span>
                     <div className="flex flex-wrap gap-1">
                       {viewingCandidateApp.match_result.missing_skills.length > 0 ? (
                         viewingCandidateApp.match_result.missing_skills.map((s: any, i: number) => (
-                          <span key={i} className="text-xs px-2 py-0.5 rounded-md bg-rose-100/70 text-rose-800 font-medium">{s.name}</span>
+                          <span
+                            key={i}
+                            className="text-xs px-2 py-0.5 rounded-md bg-rose-100/70 text-rose-800 font-medium"
+                          >
+                            {s.name}
+                          </span>
                         ))
                       ) : (
                         <span className="text-xs text-emerald-700">None! Full overlap.</span>
@@ -247,7 +280,10 @@ export const RecruiterApplicantsPage: React.FC = () => {
               <div className="p-4 rounded-xl border border-slate-200 text-xs flex items-center justify-between gap-4 bg-slate-50/50">
                 <div>
                   <span className="font-semibold text-slate-700 block">Resume Attachment</span>
-                  <p className="text-slate-500">{viewingCandidateApp.resume.filename} ({(viewingCandidateApp.resume.file_size / 1024).toFixed(1)} KB)</p>
+                  <p className="text-slate-500">
+                    {viewingCandidateApp.resume.filename} (
+                    {(viewingCandidateApp.resume.file_size / 1024).toFixed(1)} KB)
+                  </p>
                 </div>
                 <a
                   href={`/api/resumes/${viewingCandidateApp.resume.id}/download`}
@@ -306,7 +342,12 @@ export const RecruiterApplicantsPage: React.FC = () => {
             </div>
 
             <div className="flex justify-end gap-2 pt-2">
-              <Button type="button" variant="outline" size="sm" onClick={() => setSelectedApp(null)}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setSelectedApp(null)}
+              >
                 Cancel
               </Button>
               <Button type="submit" variant="primary" size="sm" isLoading={isUpdating}>

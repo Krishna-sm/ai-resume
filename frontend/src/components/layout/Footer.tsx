@@ -10,12 +10,15 @@ export const Footer: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5" />
           </div>
           <span className="font-semibold text-slate-800">CareerMatch AI</span>
-          <span>&copy; {new Date().getFullYear()} — Explainable AI Resume & Job Matching Platform</span>
+          <span>
+            &copy; {new Date().getFullYear()} — Explainable AI Resume & Job Matching Platform
+          </span>
         </div>
 
         <div className="flex items-center gap-6 font-medium">
           <span className="flex items-center gap-1 text-slate-600">
-            Built with <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" /> for Academic Capstone & Portfolios
+            Built with <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" /> for Academic
+            Capstone & Portfolios
           </span>
         </div>
       </div>

@@ -67,7 +67,9 @@ export const RegisterPage: React.FC = () => {
 
             {/* Role Switcher */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-slate-700">I am registering as:</label>
+              <label className="block text-xs font-semibold text-slate-700">
+                I am registering as:
+              </label>
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
@@ -128,7 +130,12 @@ export const RegisterPage: React.FC = () => {
               leftIcon={<Lock className="w-4 h-4" />}
             />
 
-            <Button type="submit" variant="primary" className="w-full mt-2 font-bold" isLoading={isLoading}>
+            <Button
+              type="submit"
+              variant="primary"
+              className="w-full mt-2 font-bold"
+              isLoading={isLoading}
+            >
               Register as {role === 'recruiter' ? 'Recruiter' : 'Candidate'}
             </Button>
           </form>

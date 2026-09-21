@@ -26,7 +26,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRole }) =
 
   if (allowedRole && user.role !== allowedRole && user.role !== 'admin') {
     // If candidate trying to access recruiter route, redirect to candidate dashboard
-    return <Navigate to={user.role === 'recruiter' ? '/recruiter/dashboard' : '/dashboard'} replace />;
+    return (
+      <Navigate to={user.role === 'recruiter' ? '/recruiter/dashboard' : '/dashboard'} replace />
+    );
   }
 
   return <Outlet />;

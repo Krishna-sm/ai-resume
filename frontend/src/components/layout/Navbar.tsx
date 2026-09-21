@@ -40,7 +40,9 @@ export const Navbar: React.FC = () => {
           <Link
             to="/jobs"
             className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 ${
-              isActive('/jobs') ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'hover:bg-slate-100 hover:text-slate-900'
+              isActive('/jobs')
+                ? 'bg-indigo-50 text-indigo-700 font-semibold'
+                : 'hover:bg-slate-100 hover:text-slate-900'
             }`}
           >
             <Briefcase className="w-4 h-4" />
@@ -52,7 +54,9 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/resumes"
                 className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 ${
-                  isActive('/resumes') ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'hover:bg-slate-100 hover:text-slate-900'
+                  isActive('/resumes')
+                    ? 'bg-indigo-50 text-indigo-700 font-semibold'
+                    : 'hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
                 <FileText className="w-4 h-4" />
@@ -61,7 +65,9 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/applications"
                 className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 ${
-                  isActive('/applications') ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'hover:bg-slate-100 hover:text-slate-900'
+                  isActive('/applications')
+                    ? 'bg-indigo-50 text-indigo-700 font-semibold'
+                    : 'hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
                 <UserCheck className="w-4 h-4" />
@@ -70,7 +76,9 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/dashboard"
                 className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 ${
-                  isActive('/dashboard') ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'hover:bg-slate-100 hover:text-slate-900'
+                  isActive('/dashboard')
+                    ? 'bg-indigo-50 text-indigo-700 font-semibold'
+                    : 'hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
                 <LayoutDashboard className="w-4 h-4" />
@@ -84,7 +92,9 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/recruiter/manage-jobs"
                 className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 ${
-                  isActive('/recruiter/manage-jobs') ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'hover:bg-slate-100 hover:text-slate-900'
+                  isActive('/recruiter/manage-jobs')
+                    ? 'bg-indigo-50 text-indigo-700 font-semibold'
+                    : 'hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
                 <Briefcase className="w-4 h-4" />
@@ -93,7 +103,9 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/recruiter/dashboard"
                 className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5 ${
-                  isActive('/recruiter/dashboard') ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'hover:bg-slate-100 hover:text-slate-900'
+                  isActive('/recruiter/dashboard')
+                    ? 'bg-indigo-50 text-indigo-700 font-semibold'
+                    : 'hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
                 <LayoutDashboard className="w-4 h-4" />
@@ -113,7 +125,12 @@ export const Navbar: React.FC = () => {
                   {user.role === 'recruiter' ? 'Recruiter' : 'Candidate'}
                 </Badge>
               </div>
-              <Button variant="ghost" size="sm" onClick={handleLogout} className="text-slate-600 hover:text-rose-600">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleLogout}
+                className="text-slate-600 hover:text-rose-600"
+              >
                 <LogOut className="w-4 h-4" />
                 <span className="hidden sm:inline">Logout</span>
               </Button>

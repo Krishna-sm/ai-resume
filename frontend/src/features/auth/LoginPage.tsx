@@ -50,8 +50,12 @@ export const LoginPage: React.FC = () => {
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-600 text-white mb-2">
             <Sparkles className="w-6 h-6" />
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Sign in to CareerMatch AI</h2>
-          <p className="text-xs text-slate-500">Access your candidate dashboard or recruiter portal</p>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">
+            Sign in to CareerMatch AI
+          </h2>
+          <p className="text-xs text-slate-500">
+            Access your candidate dashboard or recruiter portal
+          </p>
         </div>
 
         <div className="p-8 rounded-3xl bg-white border border-slate-200/90 space-y-6">
@@ -82,7 +86,12 @@ export const LoginPage: React.FC = () => {
               leftIcon={<Lock className="w-4 h-4" />}
             />
 
-            <Button type="submit" variant="primary" className="w-full mt-2 font-bold" isLoading={isLoading}>
+            <Button
+              type="submit"
+              variant="primary"
+              className="w-full mt-2 font-bold"
+              isLoading={isLoading}
+            >
               Sign in
             </Button>
           </form>
@@ -106,7 +115,9 @@ export const LoginPage: React.FC = () => {
                 <div className="font-semibold text-slate-800 flex items-center gap-1 group-hover:text-indigo-700">
                   <UserCheck className="w-3.5 h-3.5" /> Candidate Demo
                 </div>
-                <div className="text-[11px] text-slate-400 truncate mt-0.5">Alex Morgan (Fullstack)</div>
+                <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                  Alex Morgan (Fullstack)
+                </div>
               </button>
 
               <button
@@ -117,7 +128,9 @@ export const LoginPage: React.FC = () => {
                 <div className="font-semibold text-slate-800 flex items-center gap-1 group-hover:text-indigo-700">
                   <Briefcase className="w-3.5 h-3.5" /> Recruiter Demo
                 </div>
-                <div className="text-[11px] text-slate-400 truncate mt-0.5">Sarah (Talent Lead)</div>
+                <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                  Sarah (Talent Lead)
+                </div>
               </button>
             </div>
           </div>

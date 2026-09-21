@@ -5,7 +5,17 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { ArrowLeft, Plus, X, Sparkles, Building2, MapPin, DollarSign, GraduationCap, Briefcase } from 'lucide-react';
+import {
+  ArrowLeft,
+  Plus,
+  X,
+  Sparkles,
+  Building2,
+  MapPin,
+  DollarSign,
+  GraduationCap,
+  Briefcase,
+} from 'lucide-react';
 
 export const PostJobPage: React.FC = () => {
   const navigate = useNavigate();
@@ -21,7 +31,11 @@ export const PostJobPage: React.FC = () => {
 
   // Skill tag input states
   const [reqSkillInput, setReqSkillInput] = useState('');
-  const [requiredSkills, setRequiredSkills] = useState<string[]>(['React', 'TypeScript', 'FastAPI']);
+  const [requiredSkills, setRequiredSkills] = useState<string[]>([
+    'React',
+    'TypeScript',
+    'FastAPI',
+  ]);
 
   const [prefSkillInput, setPrefSkillInput] = useState('');
   const [preferredSkills, setPreferredSkills] = useState<string[]>(['Docker', 'PostgreSQL']);
@@ -101,11 +115,10 @@ export const PostJobPage: React.FC = () => {
       </Link>
 
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Post a New Position
-        </h1>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Post a New Position</h1>
         <p className="text-sm text-slate-500">
-          Specify exact required competencies, responsibilities, and experience for instant AI candidate scoring.
+          Specify exact required competencies, responsibilities, and experience for instant AI
+          candidate scoring.
         </p>
       </div>
 
@@ -281,7 +294,12 @@ export const PostJobPage: React.FC = () => {
 
           {/* Actions */}
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
-            <Button type="button" variant="outline" size="md" onClick={() => navigate('/recruiter/manage-jobs')}>
+            <Button
+              type="button"
+              variant="outline"
+              size="md"
+              onClick={() => navigate('/recruiter/manage-jobs')}
+            >
               Cancel
             </Button>
             <Button type="submit" variant="primary" size="md" isLoading={isLoading}>

@@ -26,7 +26,7 @@ import {
   Check,
   AlertCircle,
   ChevronRight,
-  ShieldCheck
+  ShieldCheck,
 } from 'lucide-react';
 
 export const JobDetailsPage: React.FC = () => {
@@ -230,7 +230,9 @@ export const JobDetailsPage: React.FC = () => {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">Location</span>
+                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                    Location
+                  </span>
                   <span className="font-semibold text-slate-800">{job.location}</span>
                 </div>
               </div>
@@ -240,7 +242,9 @@ export const JobDetailsPage: React.FC = () => {
                   <Briefcase className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">Type</span>
+                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                    Type
+                  </span>
                   <span className="font-semibold text-slate-800">{job.employment_type}</span>
                 </div>
               </div>
@@ -250,8 +254,12 @@ export const JobDetailsPage: React.FC = () => {
                   <DollarSign className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">Compensation</span>
-                  <span className="font-semibold text-slate-800">{job.salary_range || 'Competitive'}</span>
+                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                    Compensation
+                  </span>
+                  <span className="font-semibold text-slate-800">
+                    {job.salary_range || 'Competitive'}
+                  </span>
                 </div>
               </div>
 
@@ -260,8 +268,12 @@ export const JobDetailsPage: React.FC = () => {
                   <Clock className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">Experience</span>
-                  <span className="font-semibold text-slate-800">{job.min_experience_years}+ Years</span>
+                  <span className="text-slate-400 block text-[10px] uppercase font-semibold">
+                    Experience
+                  </span>
+                  <span className="font-semibold text-slate-800">
+                    {job.min_experience_years}+ Years
+                  </span>
                 </div>
               </div>
             </div>
@@ -311,7 +323,9 @@ export const JobDetailsPage: React.FC = () => {
 
           {/* Full Job Description & Scope */}
           <div className="p-6 md:p-8 rounded-3xl bg-white border border-slate-200/90 shadow-xs space-y-4">
-            <h3 className="text-base font-bold text-slate-900">About the Role & Responsibilities</h3>
+            <h3 className="text-base font-bold text-slate-900">
+              About the Role & Responsibilities
+            </h3>
             <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line space-y-4">
               {job.description}
             </div>
@@ -320,7 +334,9 @@ export const JobDetailsPage: React.FC = () => {
               <div className="mt-6 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs flex items-center gap-3">
                 <GraduationCap className="w-5 h-5 text-indigo-600 shrink-0" />
                 <div>
-                  <span className="font-semibold text-slate-800 block">Educational Qualifications</span>
+                  <span className="font-semibold text-slate-800 block">
+                    Educational Qualifications
+                  </span>
                   <span className="text-slate-600">{job.education_required}</span>
                 </div>
               </div>
@@ -353,7 +369,9 @@ export const JobDetailsPage: React.FC = () => {
 
                 {/* Natural Language Diagnostic */}
                 <div className="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-950 leading-relaxed">
-                  <span className="font-semibold text-indigo-900 block mb-0.5">Diagnostic Rationale:</span>
+                  <span className="font-semibold text-indigo-900 block mb-0.5">
+                    Diagnostic Rationale:
+                  </span>
                   {matchData.explanation}
                 </div>
 
@@ -362,25 +380,43 @@ export const JobDetailsPage: React.FC = () => {
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs text-slate-700 font-medium">
                       <span>Skill Intersect (60%)</span>
-                      <span className="font-bold">{Math.round(matchData.score_breakdown.skill_score)}%</span>
+                      <span className="font-bold">
+                        {Math.round(matchData.score_breakdown.skill_score)}%
+                      </span>
                     </div>
-                    <ProgressBar value={matchData.score_breakdown.skill_score} size="sm" colorScheme="indigo" />
+                    <ProgressBar
+                      value={matchData.score_breakdown.skill_score}
+                      size="sm"
+                      colorScheme="indigo"
+                    />
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs text-slate-700 font-medium">
                       <span>Experience Alignment (25%)</span>
-                      <span className="font-bold">{Math.round(matchData.score_breakdown.experience_score)}%</span>
+                      <span className="font-bold">
+                        {Math.round(matchData.score_breakdown.experience_score)}%
+                      </span>
                     </div>
-                    <ProgressBar value={matchData.score_breakdown.experience_score} size="sm" colorScheme="emerald" />
+                    <ProgressBar
+                      value={matchData.score_breakdown.experience_score}
+                      size="sm"
+                      colorScheme="emerald"
+                    />
                   </div>
 
                   <div className="space-y-1">
                     <div className="flex justify-between text-xs text-slate-700 font-medium">
                       <span>Semantic Context (15%)</span>
-                      <span className="font-bold">{Math.round(matchData.score_breakdown.semantic_cosine_score)}%</span>
+                      <span className="font-bold">
+                        {Math.round(matchData.score_breakdown.semantic_cosine_score)}%
+                      </span>
                     </div>
-                    <ProgressBar value={matchData.score_breakdown.semantic_cosine_score} size="sm" colorScheme="amber" />
+                    <ProgressBar
+                      value={matchData.score_breakdown.semantic_cosine_score}
+                      size="sm"
+                      colorScheme="amber"
+                    />
                   </div>
                 </div>
 
@@ -457,14 +493,18 @@ export const JobDetailsPage: React.FC = () => {
                 <p className="text-emerald-400/90 text-[11px]">
                   You have already applied. Check the status in your Candidate Dashboard.
                 </p>
-                <Link to="/applications" className="block pt-2 font-semibold text-white hover:underline">
+                <Link
+                  to="/applications"
+                  className="block pt-2 font-semibold text-white hover:underline"
+                >
                   Track Application Status &rarr;
                 </Link>
               </div>
             ) : (
               <div className="space-y-4">
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Submit your active profile and parsed resume directly to {job.company}'s recruiting team.
+                  Submit your active profile and parsed resume directly to {job.company}'s
+                  recruiting team.
                 </p>
 
                 {showCoverInput ? (

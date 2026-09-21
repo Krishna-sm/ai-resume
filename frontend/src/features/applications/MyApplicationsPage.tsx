@@ -5,7 +5,15 @@ import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { MatchScoreBadge } from '@/features/matching/MatchScoreBadge';
-import { Briefcase, Building2, MapPin, Calendar, Clock, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  Briefcase,
+  Building2,
+  MapPin,
+  Calendar,
+  Clock,
+  CheckCircle2,
+  AlertCircle,
+} from 'lucide-react';
 
 export const MyApplicationsPage: React.FC = () => {
   const [applications, setApplications] = useState<Application[]>([]);
@@ -30,7 +38,12 @@ export const MyApplicationsPage: React.FC = () => {
   }, []);
 
   const getStatusBadge = (status: string) => {
-    const map: { [key: string]: { label: string; variant: 'primary' | 'success' | 'warning' | 'danger' | 'neutral' } } = {
+    const map: {
+      [key: string]: {
+        label: string;
+        variant: 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
+      };
+    } = {
       applied: { label: 'Applied', variant: 'primary' },
       under_review: { label: 'Under Review', variant: 'warning' },
       shortlisted: { label: 'Shortlisted for Interview', variant: 'success' },
@@ -39,7 +52,11 @@ export const MyApplicationsPage: React.FC = () => {
       withdrawn: { label: 'Withdrawn', variant: 'neutral' },
     };
     const current = map[status] || { label: status, variant: 'neutral' };
-    return <Badge variant={current.variant} size="md">{current.label}</Badge>;
+    return (
+      <Badge variant={current.variant} size="md">
+        {current.label}
+      </Badge>
+    );
   };
 
   return (
@@ -80,7 +97,8 @@ export const MyApplicationsPage: React.FC = () => {
                       <MapPin className="w-3.5 h-3.5 text-slate-400" /> {app.job?.location}
                     </span>
                     <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-slate-400" /> Applied on {new Date(app.applied_at).toLocaleDateString()}
+                      <Calendar className="w-3.5 h-3.5 text-slate-400" /> Applied on{' '}
+                      {new Date(app.applied_at).toLocaleDateString()}
                     </span>
                   </div>
                 </div>
@@ -119,8 +137,8 @@ export const MyApplicationsPage: React.FC = () => {
                             isPassed
                               ? 'bg-emerald-600 text-white shadow-sm'
                               : isCurrent
-                              ? 'bg-indigo-600 text-white ring-4 ring-indigo-100'
-                              : 'bg-slate-200 text-slate-500'
+                                ? 'bg-indigo-600 text-white ring-4 ring-indigo-100'
+                                : 'bg-slate-200 text-slate-500'
                           }`}
                         >
                           {isPassed ? <CheckCircle2 className="w-4 h-4" /> : idx + 1}
@@ -137,7 +155,9 @@ export const MyApplicationsPage: React.FC = () => {
               {/* Recruiter Notes or Explanation */}
               {app.recruiter_notes && (
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
-                  <span className="font-semibold text-slate-800 block mb-0.5">Recruiter Message:</span>
+                  <span className="font-semibold text-slate-800 block mb-0.5">
+                    Recruiter Message:
+                  </span>
                   <p className="text-slate-600">{app.recruiter_notes}</p>
                 </div>
               )}
@@ -151,7 +171,8 @@ export const MyApplicationsPage: React.FC = () => {
           </div>
           <h3 className="text-base font-semibold text-slate-800">No Job Applications Yet</h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto">
-            Explore active job listings and submit your first application with explainable AI match scores.
+            Explore active job listings and submit your first application with explainable AI match
+            scores.
           </p>
         </Card>
       )}

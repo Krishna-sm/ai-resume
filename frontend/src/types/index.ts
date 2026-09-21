@@ -120,7 +120,8 @@ export interface Resume {
   parsed_data?: ParsedResumeData;
 }
 
-export type ApplicationStatus = 'applied' | 'under_review' | 'shortlisted' | 'rejected' | 'hired' | 'withdrawn';
+export type ApplicationStatus =
+  'applied' | 'under_review' | 'shortlisted' | 'rejected' | 'hired' | 'withdrawn';
 
 export interface Application {
   id: number;

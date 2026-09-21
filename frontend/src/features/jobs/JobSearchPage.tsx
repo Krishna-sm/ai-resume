@@ -99,7 +99,8 @@ export const JobSearchPage: React.FC = () => {
             Explore Career Opportunities
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Discover active job postings ranked by real-time explainable AI match scores. Click any card to inspect full details and submit your application.
+            Discover active job postings ranked by real-time explainable AI match scores. Click any
+            card to inspect full details and submit your application.
           </p>
         </div>
 

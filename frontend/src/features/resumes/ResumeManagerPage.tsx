@@ -49,7 +49,11 @@ export const ResumeManagerPage: React.FC = () => {
   };
 
   const handleDeleteResume = async (resumeId: number) => {
-    if (!window.confirm('Are you sure you want to remove this resume? This will also remove associated parsed data.')) {
+    if (
+      !window.confirm(
+        'Are you sure you want to remove this resume? This will also remove associated parsed data.'
+      )
+    ) {
       return;
     }
 
@@ -79,11 +83,17 @@ export const ResumeManagerPage: React.FC = () => {
             Resume Ingestion & Skill Analytics
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Upload your PDF resume to extract structured competencies and calibrate the matching engine.
+            Upload your PDF resume to extract structured competencies and calibrate the matching
+            engine.
           </p>
         </div>
 
-        <Button variant="outline" size="sm" onClick={fetchResumes} leftIcon={<RefreshCw className="w-3.5 h-3.5" />}>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={fetchResumes}
+          leftIcon={<RefreshCw className="w-3.5 h-3.5" />}
+        >
           Refresh
         </Button>
       </div>
@@ -137,7 +147,8 @@ export const ResumeManagerPage: React.FC = () => {
           </div>
           <h3 className="text-base font-semibold text-slate-800">No Resume Uploaded Yet</h3>
           <p className="text-xs text-slate-500 max-w-sm mx-auto">
-            Upload your first resume above to unlock explainable job matching and tailored recommendations.
+            Upload your first resume above to unlock explainable job matching and tailored
+            recommendations.
           </p>
         </div>
       )}

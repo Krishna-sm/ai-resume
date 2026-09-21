@@ -60,9 +60,7 @@ export const ManageJobsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Manage Job Openings
-          </h1>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Manage Job Openings</h1>
           <p className="text-sm text-slate-500 mt-1">
             Create, monitor, and review applicant pipelines for your company's positions.
           </p>
@@ -88,7 +86,10 @@ export const ManageJobsPage: React.FC = () => {
       ) : jobs.length > 0 ? (
         <div className="space-y-4">
           {jobs.map((job) => (
-            <Card key={job.id} className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <Card
+              key={job.id}
+              className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            >
               <div className="space-y-2">
                 <div className="flex items-center gap-3">
                   <Link

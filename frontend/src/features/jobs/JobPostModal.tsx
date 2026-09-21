@@ -13,11 +13,7 @@ interface JobPostModalProps {
   onJobCreated: (newJob: Job) => void;
 }
 
-export const JobPostModal: React.FC<JobPostModalProps> = ({
-  isOpen,
-  onClose,
-  onJobCreated,
-}) => {
+export const JobPostModal: React.FC<JobPostModalProps> = ({ isOpen, onClose, onJobCreated }) => {
   const [title, setTitle] = useState('');
   const [company, setCompany] = useState('');
   const [description, setDescription] = useState('');
@@ -29,7 +25,11 @@ export const JobPostModal: React.FC<JobPostModalProps> = ({
 
   // Skill tag input states
   const [reqSkillInput, setReqSkillInput] = useState('');
-  const [requiredSkills, setRequiredSkills] = useState<string[]>(['React', 'TypeScript', 'FastAPI']);
+  const [requiredSkills, setRequiredSkills] = useState<string[]>([
+    'React',
+    'TypeScript',
+    'FastAPI',
+  ]);
 
   const [prefSkillInput, setPrefSkillInput] = useState('');
   const [preferredSkills, setPreferredSkills] = useState<string[]>(['Docker', 'PostgreSQL']);

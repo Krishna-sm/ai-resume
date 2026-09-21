@@ -13,16 +13,15 @@ interface JobCardProps {
   matchScore?: number;
 }
 
-export const JobCard: React.FC<JobCardProps> = ({
-  job,
-  hasApplied = false,
-  matchScore,
-}) => {
+export const JobCard: React.FC<JobCardProps> = ({ job, hasApplied = false, matchScore }) => {
   const navigate = useNavigate();
   const displayScore = matchScore !== undefined ? matchScore : job.match_score;
 
   return (
-    <Card hoverable className="flex flex-col justify-between space-y-4 p-5 rounded-2xl border-slate-200/90">
+    <Card
+      hoverable
+      className="flex flex-col justify-between space-y-4 p-5 rounded-2xl border-slate-200/90"
+    >
       <div className="space-y-3">
         {/* Top Company & Title */}
         <div className="flex items-start justify-between gap-3">
@@ -39,7 +38,11 @@ export const JobCard: React.FC<JobCardProps> = ({
           </div>
 
           {displayScore !== undefined && (
-            <Link to={`/jobs/${job.id}`} className="shrink-0 hover:scale-105 transition-transform" title="View Explainability Breakdown">
+            <Link
+              to={`/jobs/${job.id}`}
+              className="shrink-0 hover:scale-105 transition-transform"
+              title="View Explainability Breakdown"
+            >
               <MatchScoreBadge score={displayScore} size="md" />
             </Link>
           )}
@@ -68,9 +71,7 @@ export const JobCard: React.FC<JobCardProps> = ({
         </div>
 
         {/* Description snippet */}
-        <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
-          {job.description}
-        </p>
+        <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">{job.description}</p>
 
         {/* Skills Tag List */}
         <div className="flex flex-wrap gap-1.5 pt-1">

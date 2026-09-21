@@ -77,7 +77,7 @@ graph LR
         UC7[Apply for Job]
         UC8[Track Application Status]
         UC9[View Job Recommendations]
-        
+
         UC10[Post & Edit Job Openings]
         UC11[Manage Job Status - Draft/Active/Closed]
         UC12[View Applicants Ranked by Match Score]
@@ -120,7 +120,7 @@ erDiagram
     CANDIDATE_PROFILES ||--o{ CANDIDATE_SKILLS : "possesses"
 
     RESUMES ||--o{ RESUME_PARSED_DATA : "contains"
-    
+
     JOBS ||--o{ JOB_SKILLS : "requires"
     JOBS ||--o{ APPLICATIONS : "receives"
 
@@ -305,17 +305,17 @@ sequenceDiagram
     API->>API: Validate MIME type & file size (<5MB)
     API->>DB: Save Resume Record (status='processing')
     API->>Parser: Trigger Extraction Pipeline(file_path)
-    
+
     Parser->>Parser: Extract raw text from PDF
     Parser->>Parser: Clean and normalize text
     Parser->>Parser: Identify sections (Skills, Exp, Edu)
     Parser->>Parser: Match against Skill Taxonomy
     Parser-->>API: Return Structured Parsed Data JSON
-    
+
     API->>DB: Save Parsed Data & update status='processed'
     API-->>Frontend: 201 Created (Extracted Skills & Summary)
     Frontend-->>Candidate: Display Parsed Profile & Verified Skills
-    
+
     Candidate->>Frontend: Browse Jobs
     Frontend->>API: GET /api/jobs/:id/match
     API->>Engine: Calculate Match(Candidate Resume, Job Specs)
@@ -359,7 +359,7 @@ sequenceDiagram
     Frontend->>API: PATCH /api/applications/:id/status
     API->>DB: Update status='shortlisted', recruiter_notes
     API-->>Frontend: 200 OK (Status Updated)
-    
+
     Candidate->>Frontend: Check 'My Applications'
     Frontend->>API: GET /api/applications/me
     API-->>Frontend: Return status='shortlisted'
@@ -385,7 +385,7 @@ graph TD
         Uvicorn["Uvicorn ASGI Server"]
         FastAPIApp["FastAPI Application\n(Python 3.9+ runtime)"]
         StaticUploads["Local Static File Store\n(/uploads/resumes/*.pdf)"]
-        
+
         Nginx -->|Proxy Pass http://127.0.0.1:8000| Uvicorn
         Uvicorn --> FastAPIApp
         FastAPIApp <--> StaticUploads

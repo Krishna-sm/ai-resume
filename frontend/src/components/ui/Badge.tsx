@@ -31,7 +31,10 @@ export const Badge: React.FC<BadgeProps> = ({
   };
 
   return (
-    <span className={twMerge(clsx(baseStyles, variants[variant], sizes[size], className))} {...props}>
+    <span
+      className={twMerge(clsx(baseStyles, variants[variant], sizes[size], className))}
+      {...props}
+    >
       {children}
     </span>
   );

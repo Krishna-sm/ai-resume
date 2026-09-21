@@ -1,4 +1,5 @@
 # Academic Project Report: CareerMatch AI
+
 ## An Explainable AI-Assisted Resume Analyzer and Intelligent Job Matching Platform
 
 ---
@@ -8,6 +9,7 @@
 ---
 
 ## Table of Contents
+
 1. [Introduction](#1-introduction)
 2. [Problem Statement](#2-problem-statement)
 3. [Objectives](#3-objectives)
@@ -34,7 +36,7 @@
 
 ## 1. Introduction
 
-In the modern digital recruitment landscape, resumes remain the primary artifact through which job seekers communicate their skills, experience, and academic background to potential employers. However, the sheer volume of applicants per job posting—often exceeding hundreds or thousands of resumes—creates a severe operational bottleneck for human talent acquisition teams. 
+In the modern digital recruitment landscape, resumes remain the primary artifact through which job seekers communicate their skills, experience, and academic background to potential employers. However, the sheer volume of applicants per job posting—often exceeding hundreds or thousands of resumes—creates a severe operational bottleneck for human talent acquisition teams.
 
 Traditional recruitment practices rely on manual screening or simplistic keyword-based filtering engines (traditional Applicant Tracking Systems or ATS). These legacy approaches suffer from high false-negative rates, lack of nuance in skill terminology, and zero feedback to job applicants regarding why their resumes were accepted or discarded.
 
@@ -69,6 +71,7 @@ The primary engineering and research objectives of the **CareerMatch AI** platfo
 ## 4. Existing System Analysis
 
 ### Existing Platforms (e.g., Traditional ATS, Generic Job Boards)
+
 - **Mechanism**: Simple string matching (`LIKE '%python%'`) or non-transparent proprietary ranking models.
 - **Shortcomings**:
   - Inability to recognize aliases (`NodeJS` vs `Node.js`).
@@ -78,13 +81,13 @@ The primary engineering and research objectives of the **CareerMatch AI** platfo
 
 ### Comparison Table
 
-| Attribute | Traditional ATS | Modern LLM-Only ATS | CareerMatch AI |
-| :--- | :--- | :--- | :--- |
-| **Parsing Technique** | Regex / Exact keywords | Unpredictable LLM prompts | Hybrid Section NLP + Skill Taxonomy |
-| **Match Transparency** | Zero (Binary filter) | Low ("AI Score: 85") | **High (Categorized match/gap breakdown)** |
-| **Execution Cost** | Minimal | High (Token API fees) | **Low & Deterministic (Local Scikit + Rule Engine)** |
-| **Candidate Feedback** | None | Generic rejection | **Interactive Gap Analysis (Matched & Missing Skills)** |
-| **Reproducibility** | High (but brittle) | Low (Stochastic drift) | **100% Deterministic & Auditable** |
+| Attribute              | Traditional ATS        | Modern LLM-Only ATS       | CareerMatch AI                                          |
+| :--------------------- | :--------------------- | :------------------------ | :------------------------------------------------------ |
+| **Parsing Technique**  | Regex / Exact keywords | Unpredictable LLM prompts | Hybrid Section NLP + Skill Taxonomy                     |
+| **Match Transparency** | Zero (Binary filter)   | Low ("AI Score: 85")      | **High (Categorized match/gap breakdown)**              |
+| **Execution Cost**     | Minimal                | High (Token API fees)     | **Low & Deterministic (Local Scikit + Rule Engine)**    |
+| **Candidate Feedback** | None                   | Generic rejection         | **Interactive Gap Analysis (Matched & Missing Skills)** |
+| **Reproducibility**    | High (but brittle)     | Low (Stochastic drift)    | **100% Deterministic & Auditable**                      |
 
 ---
 
@@ -107,15 +110,18 @@ The primary engineering and research objectives of the **CareerMatch AI** platfo
 ## 6. Literature & Technology Review
 
 ### 6.1 Natural Language Processing & Information Extraction
-Information extraction from resumes belongs to Named Entity Recognition (NER) and Information Retrieval (IR). Studies by *Chen et al.* and *Sinha et al.* highlight that hybrid systems combining rule-based dictionaries with statistical vector space models (VSM) achieve high precision and predictable latency compared to end-to-end generative models for structured screening.
+
+Information extraction from resumes belongs to Named Entity Recognition (NER) and Information Retrieval (IR). Studies by _Chen et al._ and _Sinha et al._ highlight that hybrid systems combining rule-based dictionaries with statistical vector space models (VSM) achieve high precision and predictable latency compared to end-to-end generative models for structured screening.
 
 ### 6.2 Vector Space Models & TF-IDF
+
 Term Frequency-Inverse Document Frequency (TF-IDF) converts text documents into high-dimensional vectors reflecting relative term importance:
 $$\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \log\left(\frac{1 + |D|}{1 + |\{d \in D : t \in d\}|}\right)$$
 Cosine similarity between resume vector $\vec{u}$ and job vector $\vec{v}$ computes contextual alignment:
 $$\text{Cosine}(\vec{u}, \vec{v}) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \|\vec{v}\|}$$
 
 ### 6.3 Modern Web Frameworks
+
 - **FastAPI**: Asynchronous Python framework providing automatic OpenAPI schema generation, fast serialization via Pydantic v2, and dependency injection.
 - **React + Vite**: High-performance UI rendering with type safety, instant HMR, and component-level reusability.
 
@@ -124,6 +130,7 @@ $$\text{Cosine}(\vec{u}, \vec{v}) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \|\
 ## 7. System Requirements Specification
 
 ### 7.1 Functional Requirements (FR)
+
 - **FR-1: User Authentication & Authorization**: Registration and login with bcrypt password hashing and JWT access tokens with roles (`candidate`, `recruiter`, `admin`).
 - **FR-2: Candidate Profile Management**: Update personal info, social links, headline, summary, and experience.
 - **FR-3: Resume Upload & Parsing**: Upload PDF resumes ($\le 5\text{MB}$), automatic text extraction, and skill identification.
@@ -134,6 +141,7 @@ $$\text{Cosine}(\vec{u}, \vec{v}) = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \|\
 - **FR-8: Analytical Dashboards**: Metrics for candidates (applications, skill insights) and recruiters (applicants per job, pipeline breakdown).
 
 ### 7.2 Non-Functional Requirements (NFR)
+
 - **NFR-1: Performance & Latency**: Resume parsing within $< 1.5\text{s}$; match calculation within $< 200\text{ms}$.
 - **NFR-2: Security**: OWASP compliance, salted password hashing (bcrypt), parameterized SQL queries via SQLAlchemy (no SQL injection), sanitization of PDF files.
 - **NFR-3: Maintainability & Modularity**: Clear separation into `core/`, `api/`, `models/`, `schemas/`, `services/`, `repositories/`, `utils/`.
@@ -170,21 +178,27 @@ For comprehensive breakdown of architectural design patterns (Repository Pattern
 ## 9. Module Description
 
 ### 9.1 Authentication & User Management Module
+
 Handles credential verification, user creation, role assignment, and JWT token issuance and decoding using dependency injection.
 
 ### 9.2 Resume Ingestion & NLP Parsing Module
+
 Accepts PDF byte streams, validates file signatures, extracts text buffers, partitions text into logical blocks (Education, Experience, Projects), and matches tokens against a comprehensive skill taxonomy.
 
 ### 9.3 Job Posting & Lifecycle Module
+
 Enables recruiters to define job requirements, compensation, location, and skill tags with fine-grained weights.
 
 ### 9.4 Explainable Matching & Recommendation Engine
+
 Performs multi-criteria evaluation comparing candidate resume vectors with job requirement vectors, producing transparent match diagnostics.
 
 ### 9.5 Application Lifecycle & Recruiter Review Module
+
 Tracks candidate job submissions through structured stages and enables recruiter note-taking and decision recording.
 
 ### 9.6 Analytics & Reporting Module
+
 Aggregates job-application pipeline metrics, average match distributions, and skill demand statistics.
 
 ---
@@ -207,6 +221,7 @@ The relational schema is fully normalized (3NF):
 ## 11. REST API Design
 
 All endpoints return uniform JSON payloads:
+
 ```json
 {
   "success": true,
@@ -216,6 +231,7 @@ All endpoints return uniform JSON payloads:
 ```
 
 Key Endpoint Groups:
+
 - `/api/auth/register`, `/api/auth/login`, `/api/auth/me`
 - `/api/resumes` (POST upload, GET list, GET /:id/analysis)
 - `/api/jobs` (GET list with filters, POST create, GET /:id, PATCH /:id, DELETE /:id)
@@ -241,12 +257,15 @@ Key Endpoint Groups:
 ## 13. AI & Natural Language Processing Methodology
 
 ### 13.1 Text Extraction & Preprocessing
+
 1. **Extraction**: Parse PDF binary streams page-by-page using PyPDF.
 2. **Cleaning**: Eliminate null bytes, normalize multi-space sequences, fix hyphenated line breaks.
 3. **Segmentation**: Detect structural headers (`EDUCATION`, `EXPERIENCE`, `WORK HISTORY`, `TECHNICAL SKILLS`, `PROJECTS`).
 
 ### 13.2 Skill Extraction & Normalization
+
 The system maintains a comprehensive canonical taxonomy spanning:
+
 - Frontend (React, Vue, Angular, Next.js, TypeScript, Tailwind)
 - Backend (Python, FastAPI, Django, Node.js, Express, Go, Java, Spring)
 - Databases (PostgreSQL, MongoDB, MySQL, Redis, SQLite)
@@ -262,17 +281,21 @@ The composite match score $S_{\text{total}} \in [0, 100]$ is computed as:
 $$S_{\text{total}} = w_s \cdot S_{\text{skill}} + w_e \cdot S_{\text{exp}} + w_c \cdot S_{\text{cosine}}$$
 
 Where:
+
 - $w_s = 0.60$ (Skill weight)
 - $w_e = 0.25$ (Experience weight)
 - $w_c = 0.15$ (Semantic cosine weight)
 
 ### 14.1 Skill Score Component ($S_{\text{skill}}$)
+
 Let $R$ be required skills and $P$ be preferred skills:
 $$S_{\text{skill}} = \left( 0.75 \times \frac{|C \cap R|}{|R|} + 0.25 \times \frac{|C \cap P|}{\max(|P|, 1)} \right) \times 100$$
 
 ### 14.2 Experience Score Component ($S_{\text{exp}}$)
+
 $$\text{Ratio} = \frac{\text{Candidate Exp Years}}{\max(\text{Job Min Exp Years}, 1)}$$
-$$S_{\text{exp}} = \begin{cases} 
+
+$$ S_{\text{exp}} = \begin{cases}
 100 & \text{if } \text{Candidate Exp} \ge \text{Job Min Exp} \\
 \text{Ratio} \times 100 & \text{if } \text{Candidate Exp} < \text{Job Min Exp}
 \end{cases}$$
@@ -344,3 +367,4 @@ Evaluation against a sample benchmark of 30 candidate resumes and 10 job descrip
 3. FastAPI Documentation. (2024). *Modern, Fast Web Framework for Python*. https://fastapi.tiangolo.com/
 4. React Documentation. (2024). *The Library for Web and Native User Interfaces*. https://react.dev/
 5. Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). *"Why Should I Trust You?": Explaining the Predictions of Any Classifier*. ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD).
+$$

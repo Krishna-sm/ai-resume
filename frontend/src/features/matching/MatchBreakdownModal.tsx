@@ -24,7 +24,12 @@ export const MatchBreakdownModal: React.FC<MatchBreakdownModalProps> = ({
   if (!breakdown) return null;
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="AI Match & Explainability Breakdown" maxWidth="lg">
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title="AI Match & Explainability Breakdown"
+      maxWidth="lg"
+    >
       <div className="space-y-6">
         {/* Top Summary Banner */}
         <div className="flex items-center justify-between p-4 rounded-xl bg-slate-900 text-white shadow-md">
@@ -48,7 +53,9 @@ export const MatchBreakdownModal: React.FC<MatchBreakdownModalProps> = ({
         <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200/80 text-xs text-indigo-950 flex items-start gap-2.5">
           <Sparkles className="w-4 h-4 text-indigo-600 mt-0.5 shrink-0" />
           <div>
-            <span className="font-semibold block text-indigo-900 mb-0.5">Algorithm Explanation:</span>
+            <span className="font-semibold block text-indigo-900 mb-0.5">
+              Algorithm Explanation:
+            </span>
             <span>{breakdown.explanation}</span>
           </div>
         </div>
@@ -63,27 +70,45 @@ export const MatchBreakdownModal: React.FC<MatchBreakdownModalProps> = ({
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-medium text-slate-700">
               <span>Technical Skills Overlap (60% weight)</span>
-              <span className="font-semibold">{Math.round(breakdown.score_breakdown.skill_score)}%</span>
+              <span className="font-semibold">
+                {Math.round(breakdown.score_breakdown.skill_score)}%
+              </span>
             </div>
-            <ProgressBar value={breakdown.score_breakdown.skill_score} size="sm" colorScheme="indigo" />
+            <ProgressBar
+              value={breakdown.score_breakdown.skill_score}
+              size="sm"
+              colorScheme="indigo"
+            />
           </div>
 
           {/* Experience Compatibility */}
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-medium text-slate-700">
               <span>Experience Compatibility (25% weight)</span>
-              <span className="font-semibold">{Math.round(breakdown.score_breakdown.experience_score)}%</span>
+              <span className="font-semibold">
+                {Math.round(breakdown.score_breakdown.experience_score)}%
+              </span>
             </div>
-            <ProgressBar value={breakdown.score_breakdown.experience_score} size="sm" colorScheme="emerald" />
+            <ProgressBar
+              value={breakdown.score_breakdown.experience_score}
+              size="sm"
+              colorScheme="emerald"
+            />
           </div>
 
           {/* Semantic Context */}
           <div className="space-y-1">
             <div className="flex justify-between text-xs font-medium text-slate-700">
               <span>Semantic TF-IDF Cosine Match (15% weight)</span>
-              <span className="font-semibold">{Math.round(breakdown.score_breakdown.semantic_cosine_score)}%</span>
+              <span className="font-semibold">
+                {Math.round(breakdown.score_breakdown.semantic_cosine_score)}%
+              </span>
             </div>
-            <ProgressBar value={breakdown.score_breakdown.semantic_cosine_score} size="sm" colorScheme="amber" />
+            <ProgressBar
+              value={breakdown.score_breakdown.semantic_cosine_score}
+              size="sm"
+              colorScheme="amber"
+            />
           </div>
         </div>
 
@@ -117,11 +142,7 @@ export const MatchBreakdownModal: React.FC<MatchBreakdownModalProps> = ({
             {breakdown.missing_skills.length > 0 ? (
               <div className="flex flex-wrap gap-1.5">
                 {breakdown.missing_skills.map((s, i) => (
-                  <Badge
-                    key={i}
-                    variant={s.is_required ? 'danger' : 'warning'}
-                    size="sm"
-                  >
+                  <Badge key={i} variant={s.is_required ? 'danger' : 'warning'} size="sm">
                     {s.name} {s.is_required ? '• Required' : '• Preferred'}
                   </Badge>
                 ))}
@@ -137,7 +158,8 @@ export const MatchBreakdownModal: React.FC<MatchBreakdownModalProps> = ({
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-slate-500" />
             <span className="text-slate-700 font-medium">
-              Required: {breakdown.experience_compatibility.required_years} yrs / Detected: {breakdown.experience_compatibility.detected_years} yrs
+              Required: {breakdown.experience_compatibility.required_years} yrs / Detected:{' '}
+              {breakdown.experience_compatibility.detected_years} yrs
             </span>
           </div>
           <Badge

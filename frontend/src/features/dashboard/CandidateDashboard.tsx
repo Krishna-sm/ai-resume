@@ -52,14 +52,19 @@ export const CandidateDashboard: React.FC = () => {
       {/* Welcome Banner */}
       <div className="p-6 md:p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-xl">
-          <Badge variant="indigo" size="sm" className="bg-indigo-500/20 text-indigo-300 border-indigo-400/30">
+          <Badge
+            variant="indigo"
+            size="sm"
+            className="bg-indigo-500/20 text-indigo-300 border-indigo-400/30"
+          >
             Candidate Analytics Portal
           </Badge>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
             Welcome back, {user?.full_name}!
           </h1>
           <p className="text-xs md:text-sm text-slate-300 leading-relaxed">
-            Your profile and resume are active. We've matched your competencies with high-affinity job openings.
+            Your profile and resume are active. We've matched your competencies with high-affinity
+            job openings.
           </p>
         </div>
 
@@ -101,7 +106,10 @@ export const CandidateDashboard: React.FC = () => {
                 <span className="text-2xl font-bold text-slate-900">
                   {analytics.profile_completeness}%
                 </span>
-                <Badge variant={analytics.profile_completeness >= 80 ? 'success' : 'warning'} size="sm">
+                <Badge
+                  variant={analytics.profile_completeness >= 80 ? 'success' : 'warning'}
+                  size="sm"
+                >
                   {analytics.profile_completeness >= 80 ? 'Optimal' : 'Needs info'}
                 </Badge>
               </div>
@@ -112,7 +120,9 @@ export const CandidateDashboard: React.FC = () => {
               <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Applications Submitted
               </span>
-              <div className="text-2xl font-bold text-slate-900">{analytics.total_applications}</div>
+              <div className="text-2xl font-bold text-slate-900">
+                {analytics.total_applications}
+              </div>
               <p className="text-[11px] text-slate-500">Live recruitment pipeline</p>
             </Card>
 
@@ -153,7 +163,10 @@ export const CandidateDashboard: React.FC = () => {
             </p>
           </div>
 
-          <Link to="/jobs" className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+          <Link
+            to="/jobs"
+            className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+          >
             View all jobs <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
@@ -161,11 +174,7 @@ export const CandidateDashboard: React.FC = () => {
         {recommendations.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {recommendations.map((job) => (
-              <JobCard
-                key={job.id}
-                job={job}
-                matchScore={job.match_score}
-              />
+              <JobCard key={job.id} job={job} matchScore={job.match_score} />
             ))}
           </div>
         ) : (
